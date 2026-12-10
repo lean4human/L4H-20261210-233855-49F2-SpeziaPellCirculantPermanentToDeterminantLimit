@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the first component gives zero and the second gives one. The first successor step gives the pair consisting of one and two.",
+      "clause": "pell-sequence",
+      "conclusion": "The first component at any index gives the Pell value used in the source vector, and the second component gives the succeeding value.",
+      "definitions": "The recursive pair starts at zero and one and its step replaces the pair with the old second value and twice that value plus the old first.",
+      "dependencies": "Natural number recursion and arithmetic give the local definition, with conversion to a real value at the point of matrix construction.",
+      "hypotheses": "The recurrence determines one natural-valued sequence from its two specified seeds, with every recurrence index allowed to be zero or greater.",
+      "nonvacuity": "The two seeds fix the sequence, and applying each successor step gives the values at every subsequent natural index.",
+      "quantifiers": "The Pell recurrence fixes the value at every nonnegative index, and the successor shift advances the two consecutive values together.",
+      "scope_and_credit": "OEIS A392131 names the Pell sequence A000129. The Lean construction is a local recursive definition of that standard sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modular difference lives between zero and the size minus one, so the subsequent natural subtraction has the stated value everywhere.",
+      "clause": "right-circulant",
+      "conclusion": "The entry formula gives the stated first row and one cyclic shift to the right as the row index increases by one.",
+      "definitions": "Matrix.circulant reads the reversed Pell vector at the modular difference of the row index and the column index.",
+      "dependencies": "The matrix definition combines the local Pell pair with the Mathlib finite-index circulant and converts its values to real entries.",
+      "hypotheses": "For the sizes under consideration the modulus is positive, so each finite index has a unique representative in the required range.",
+      "nonvacuity": "In size four the row at index zero reads five, zero, one and two, and the row at index one reads two, five, zero and one.",
+      "quantifiers": "For each size on the natural tail, both matrix indices range over all residues from zero through the size minus one.",
+      "scope_and_credit": "The initial rotation and the shift direction are confirmed by Spezia’s COMMENT and four-by-four EXAMPLE in OEIS A392131.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size-one determinant is zero. Restricting the obligation to a tail beginning at size two or later excludes that index.",
+      "clause": "rotation-and-signed-operators",
+      "conclusion": "The permanent is the numerator and the signed determinant is the denominator. The absolute value is applied to the final error from one.",
+      "definitions": "Mathlib permanent sums permutation products and Mathlib determinant includes the sign of each permutation.",
+      "dependencies": "Matrix.permanent and Matrix.det are the standard Mathlib operations on the finite real matrix assembled by Matrix.circulant.",
+      "hypotheses": "The row order is fixed by the initial right rotation, and both operations use those rows in that same order.",
+      "nonvacuity": "The four-by-four determinant in the source is six hundred forty, consistent with the chosen rotation and the signed operation.",
+      "quantifiers": "The same real matrix is passed to both matrix operations for each natural size after the threshold.",
+      "scope_and_credit": "OEIS A392131 names A392132 as the permanent sequence and uses its own determinant sequence as the division denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Choosing a threshold at least two leaves convergence unchanged. With tolerance one half a zero determinant would give absolute error one in Lean, which supplies eventual nonvanishing.",
+      "clause": "natural-tail-limit",
+      "conclusion": "The quotient of the permanent by the signed determinant tends to one, expressed with a strict bound by each positive tolerance.",
+      "definitions": "The absolute difference between the real quotient and one expresses the distance to the proposed limit.",
+      "dependencies": "The convergence sentence uses real arithmetic and natural number order. Trureturing Theorem 1.5 supplies the full bound via the same quantities.",
+      "hypotheses": "The only implication premises are a positive tolerance and the current size being at least the chosen threshold.",
+      "nonvacuity": "Positive tolerances exist, and given any threshold there are arbitrarily large natural sizes subject to the same bound.",
+      "quantifiers": "For every positive real tolerance there exists a natural threshold at least two, after which the bound holds for every natural size.",
+      "scope_and_credit": "This is the external conjecture by Stefano Spezia in the first FORMULA entry of OEIS A392131. The Blueprint credits it and records the later Trureturing proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e9db5ab4bd9be989e8c95e23952de16478d235fc24d2a63a3de20bb0e06d70e",
+  "repository": "lean4human/L4H-20261210-233855-49F2-SpeziaPellCirculantPermanentToDeterminantLimit",
+  "reviewer_operation": "site-review-F2W6NsYMKVHdY6E3NtZVgxGVsmxjhaYN-MDEE3NXYp8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the entire first FORMULA entry of revision 16 of OEIS A392131, its NAME, COMMENT and EXAMPLE, and the displayed cross-reference to A392132 as the permanent. The frozen manuscript and Lean definition account for the Pell recurrence, index domain, initial right rotation, shared matrix, signed quotient, and the limit over natural sizes. A natural threshold of at least two preserves the limit, and the bound also enforces eventual nonvanishing. The second FORMULA entry gives a distinct estimate for the determinant alone. The fixed Blueprint records the ratio conjecture and the complete later proof separately.",
+  "source_digest": "c887d649339697a327379a086debdde1619dbdbdf94fed6e0d4b5052049501c9",
+  "target_id": "proposition"
+}

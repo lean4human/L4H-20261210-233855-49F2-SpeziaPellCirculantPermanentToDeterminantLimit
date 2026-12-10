@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(P_k)_{k\\ge 0}$ be the Pell numbers, defined by $P_0=0$, $P_1=1$, and $P_{k+2}=2P_{k+1}+P_k$ for $k\\ge 0$.",
+      "id": "pell-sequence",
+      "lean_fragment": "  let pellPair : ℕ → ℕ × ℕ :=\n    Nat.rec (motive := fun _ => ℕ × ℕ) (0, 1)\n      (fun _ pair => (pair.2, 2 * pair.2 + pair.1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $r_n(x)$ be the least nonnegative residue of $x$ modulo $n$. Define the $n\\times n$ matrix $C_n$ by $C_n(i,j)=P_{n-1-r_n(i-j)}$ for $0\\le i,j<n$.",
+      "id": "right-circulant",
+      "lean_fragment": "      let C : Matrix (Fin n) (Fin n) ℝ :=\n        Matrix.circulant (fun k : Fin n => ((pellPair (n - 1 - k.val)).1 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first row of $C_n$ is $(P_{n-1},P_0,\\ldots,P_{n-2})$, and each successive row is obtained from the preceding row by one cyclic right shift. Here $\\operatorname{per}$ denotes the permanent and $\\det$ denotes the signed determinant.",
+      "id": "rotation-and-signed-operators",
+      "lean_fragment": "      let C : Matrix (Fin n) (Fin n) ℝ :=\n        Matrix.circulant (fun k : Fin n => ((pellPair (n - 1 - k.val)).1 : ℝ))\n      |Matrix.permanent C / Matrix.det C - 1| < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $$\\lim_{n\\to\\infty}\\frac{\\operatorname{per}(C_n)}{\\det(C_n)}=1.$$",
+      "id": "natural-tail-limit",
+      "lean_fragment": "  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 2 ≤ N ∧\n    ∀ n : ℕ, N ≤ n →\n      let C : Matrix (Fin n) (Fin n) ℝ :=\n        Matrix.circulant (fun k : Fin n => ((pellPair (n - 1 - k.val)).1 : ℝ))\n      |Matrix.permanent C / Matrix.det C - 1| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-62b8fbeee8a52227f823135003359340cd6ac598",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the Pell recurrence and the cyclic shift of the rows, then expresses convergence using an arbitrary positive real tolerance and a natural number threshold.",
+      "credit": "Stefano Spezia posed the conjecture in OEIS entry A392131. Trureturing supplied the formal proof recorded as Theorem 1.5 in Pell circulant permanent and determinant.",
+      "motivation": "Spezia’s conjecture compares two permutation sums for the same family of Pell circulants. Their ratio describes the leading asymptotic relationship between the permanent and the signed determinant.",
+      "statement": "Let $(P_k)_{k\\ge 0}$ be the Pell numbers, defined by $P_0=0$, $P_1=1$, and $P_{k+2}=2P_{k+1}+P_k$ for $k\\ge 0$. For each integer $n\\ge 2$, let $r_n(x)$ be the least nonnegative residue of $x$ modulo $n$. Define the $n\\times n$ matrix $C_n$ by $C_n(i,j)=P_{n-1-r_n(i-j)}$ for $0\\le i,j<n$.\n\nProve that $$\\lim_{n\\to\\infty}\\frac{\\operatorname{per}(C_n)}{\\det(C_n)}=1.$$",
+      "title": "Spezia’s Pell circulant permanent-to-determinant conjecture"
+    },
+    "zh": {
+      "contribution": "形式化固定佩尔数递推和各行的循环右移约定，并用任意正实数误差和自然数阈值表述该比值的收敛。",
+      "credit": "Stefano Spezia 在 OEIS 数列 A392131 中提出猜想。Trureturing 提供形式化证明，登记于《佩尔循环矩阵的积和式与行列式》定理 1.5。",
+      "motivation": "Spezia 的猜想比较同一族佩尔循环矩阵的两种置换乘积求和，刻画积和式与带符号行列式的首阶渐近关系。",
+      "statement": "设 $(P_k)_{k\\ge 0}$ 为佩尔数列，由 $P_0=0$、$P_1=1$ 和递推式 $P_{k+2}=2P_{k+1}+P_k$（$k\\ge 0$）定义。对每个整数 $n\\ge 2$，记 $r_n(x)$ 为 $x$ 模 $n$ 的最小非负余数。定义 $n\\times n$ 矩阵 $C_n$，其元素为 $C_n(i,j)=P_{n-1-r_n(i-j)}$，其中 $0\\le i,j<n$。\n\n证明 $$\\lim_{n\\to\\infty}\\frac{\\operatorname{per}(C_n)}{\\det(C_n)}=1.$$",
+      "title": "Spezia 的佩尔循环矩阵积和式与行列式之比猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-233855-49F2-SpeziaPellCirculantPermanentToDeterminantLimit",
+  "review_scope": {
+    "boundary_cases": "The source lists an empty determinant of one and a zero determinant in size one. A threshold of at least two removes the initial indices from the convergence obligation. At tolerance one half the inequality forces a nonzero denominator on a tail.",
+    "correspondence": {
+      "conclusion": "The real quotient with the permanent as numerator and the signed determinant as denominator approaches one along natural sizes.",
+      "correspondence": "The first component of the Lean recursive pair is the Pell value at its index. Mathlib circulant evaluates the vector on the difference of finite indices. The absolute difference from one gives the real convergence test.",
+      "definitions": "The two initial values and the recurrence specify the Pell numbers. The matrix uses the reversed Pell vector at the residue of the row index minus the column index and advances by one right shift per row.",
+      "hypotheses": "The matrix family is determined by its size and the Pell sequence. The comparison uses all natural indices above a threshold that can depend on an arbitrary positive real tolerance.",
+      "reviewer": "site-review-F2W6NsYMKVHdY6E3NtZVgxGVsmxjhaYN-MDEE3NXYp8",
+      "scope": "This targets Stefano Spezia’s entire ratio conjecture. The separately credited determinant asymptotic in the second FORMULA entry and the intermediate bounds in the Trureturing proof concern distinct statements.",
+      "source_statement": "The first FORMULA clause of revision 16 of OEIS A392131 asks whether the permanent sequence A392132 divided by the signed determinant sequence A392131 tends to one. The source COMMENT and EXAMPLE fix the shared matrix."
+    },
+    "dependencies": "The frozen Lean declaration needs its local Pell recursion and Mathlib circulants, permanents, determinants and real arithmetic. A separate Lean solution invokes the fixed Trureturing theorem after identifying the Pell recursion.",
+    "domains": "Pell values and sizes are natural numbers, matrix indices belong to the finite type of the given size, and the matrix entries, quotient and tolerance are real.",
+    "nonvacuity": "Every positive real tolerance activates the conclusion, and the indices beyond each chosen natural threshold are unbounded. The source example at size four supplies a concrete instance of the matrix convention.",
+    "preparer": "site-publication-62b8fbeee8a52227f823135003359340cd6ac598",
+    "reviewer": "site-review-F2W6NsYMKVHdY6E3NtZVgxGVsmxjhaYN-MDEE3NXYp8",
+    "source_sha256": "c887d649339697a327379a086debdde1619dbdbdf94fed6e0d4b5052049501c9",
+    "target_digest": "40a789090324928c964e008e8290c96d91f321bf6c8f74b9d9dd1bcfe563fbdc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "OEIS A392131, revision 16, first FORMULA entry.",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia proposed the conjecture. Trureturing supplied a formal proof in Theorem 1.5 of Pell circulant permanent and determinant.",
+    "revision": "62b8fbeee8a52227f823135003359340cd6ac598",
+    "sha256": "c887d649339697a327379a086debdde1619dbdbdf94fed6e0d4b5052049501c9"
+  },
+  "source_digest": "c887d649339697a327379a086debdde1619dbdbdf94fed6e0d4b5052049501c9",
+  "sources": {
+    "README.md": {
+      "sha256": "c887d649339697a327379a086debdde1619dbdbdf94fed6e0d4b5052049501c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let pellPair : ℕ → ℕ × ℕ :=\n    Nat.rec (motive := fun _ => ℕ × ℕ) (0, 1)\n      (fun _ pair => (pair.2, 2 * pair.2 + pair.1))\n  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 2 ≤ N ∧\n    ∀ n : ℕ, N ≤ n →\n      let C : Matrix (Fin n) (Fin n) ℝ :=\n        Matrix.circulant (fun k : Fin n => ((pellPair (n - 1 - k.val)).1 : ℝ))\n      |Matrix.permanent C / Matrix.det C - 1| < ε\n",
+    "state": "preparing",
+    "target_digest": "40a789090324928c964e008e8290c96d91f321bf6c8f74b9d9dd1bcfe563fbdc"
+  },
+  "target_id": "proposition"
+}
