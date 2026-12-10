@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-233855-49F2-SpeziaPellCirculantPermanentToDeterminantLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(P_k)_{k\\ge 0}$ be the Pell numbers, defined by $P_0=0$, $P_1=1$, and $P_{k+2}=2P_{k+1}+P_k$ for $k\\ge 0$. For each integer $n\\ge 2$, let $r_n(x)$ be the least nonnegative residue of $x$ modulo $n$. Define the $n\\times n$ matrix $C_n$ by $C_n(i,j)=P_{n-1-r_n(i-j)}$ for $0\\le i,j<n$.\n\nProve that $$\\lim_{n\\to\\infty}\\frac{\\operatorname{per}(C_n)}{\\det(C_n)}=1.$$",
+          "title": "Spezia’s Pell circulant permanent-to-determinant conjecture",
+          "value": "The conjecture identifies the leading asymptotic relationship between the permanent and the signed determinant of a dense family of Pell circulants."
+        },
+        "zh": {
+          "statement": "设 $(P_k)_{k\\ge 0}$ 为佩尔数列，由 $P_0=0$、$P_1=1$ 和递推式 $P_{k+2}=2P_{k+1}+P_k$（$k\\ge 0$）定义。对每个整数 $n\\ge 2$，记 $r_n(x)$ 为 $x$ 模 $n$ 的最小非负余数。定义 $n\\times n$ 矩阵 $C_n$，其元素为 $C_n(i,j)=P_{n-1-r_n(i-j)}$，其中 $0\\le i,j<n$。\n\n证明 $$\\lim_{n\\to\\infty}\\frac{\\operatorname{per}(C_n)}{\\det(C_n)}=1.$$",
+          "title": "Spezia 的佩尔循环矩阵积和式与行列式之比猜想",
+          "value": "此猜想刻画了一族稠密佩尔循环矩阵的积和式与带符号行列式之间的首阶渐近关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "OEIS A392131, revision 16, first FORMULA entry.",
+        "path": "README.md",
+        "prior_credit": "Stefano Spezia proposed the conjecture. Trureturing supplied a formal proof in Theorem 1.5 of Pell circulant permanent and determinant.",
+        "revision": "62b8fbeee8a52227f823135003359340cd6ac598",
+        "sha256": "c887d649339697a327379a086debdde1619dbdbdf94fed6e0d4b5052049501c9"
+      },
+      "state": "preparing",
+      "target_digest": "40a789090324928c964e008e8290c96d91f321bf6c8f74b9d9dd1bcfe563fbdc"
+    }
+  }
 }
