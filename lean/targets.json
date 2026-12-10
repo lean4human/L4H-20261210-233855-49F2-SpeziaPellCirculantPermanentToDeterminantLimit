@@ -24,6 +24,30 @@
           "value": "此猜想刻画了一族稠密佩尔循环矩阵的积和式与带符号行列式之间的首阶渐近关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The source lists an empty determinant of one and a zero determinant in size one. A threshold of at least two removes the initial indices from the convergence obligation. At tolerance one half the inequality forces a nonzero denominator on a tail.",
+        "correspondence": {
+          "conclusion": "The real quotient with the permanent as numerator and the signed determinant as denominator approaches one along natural sizes.",
+          "correspondence": "The first component of the Lean recursive pair is the Pell value at its index. Mathlib circulant evaluates the vector on the difference of finite indices. The absolute difference from one gives the real convergence test.",
+          "definitions": "The two initial values and the recurrence specify the Pell numbers. The matrix uses the reversed Pell vector at the residue of the row index minus the column index and advances by one right shift per row.",
+          "hypotheses": "The matrix family is determined by its size and the Pell sequence. The comparison uses all natural indices above a threshold that can depend on an arbitrary positive real tolerance.",
+          "reviewer": "site-review-F2W6NsYMKVHdY6E3NtZVgxGVsmxjhaYN-MDEE3NXYp8",
+          "scope": "This targets Stefano Spezia’s entire ratio conjecture. The separately credited determinant asymptotic in the second FORMULA entry and the intermediate bounds in the Trureturing proof concern distinct statements.",
+          "source_statement": "The first FORMULA clause of revision 16 of OEIS A392131 asks whether the permanent sequence A392132 divided by the signed determinant sequence A392131 tends to one. The source COMMENT and EXAMPLE fix the shared matrix."
+        },
+        "dependencies": "The frozen Lean declaration needs its local Pell recursion and Mathlib circulants, permanents, determinants and real arithmetic. A separate Lean solution invokes the fixed Trureturing theorem after identifying the Pell recursion.",
+        "domains": "Pell values and sizes are natural numbers, matrix indices belong to the finite type of the given size, and the matrix entries, quotient and tolerance are real.",
+        "evidence": {
+          "audit_sha256": "9ad5307f6a598d4a27b37e3ba1220d3e86544acf601032b181ba835ed551390c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e9db5ab4bd9be989e8c95e23952de16478d235fc24d2a63a3de20bb0e06d70e"
+        },
+        "nonvacuity": "Every positive real tolerance activates the conclusion, and the indices beyond each chosen natural threshold are unbounded. The source example at size four supplies a concrete instance of the matrix convention.",
+        "preparer": "site-publication-62b8fbeee8a52227f823135003359340cd6ac598",
+        "reviewer": "site-review-F2W6NsYMKVHdY6E3NtZVgxGVsmxjhaYN-MDEE3NXYp8",
+        "source_sha256": "c887d649339697a327379a086debdde1619dbdbdf94fed6e0d4b5052049501c9",
+        "target_digest": "40a789090324928c964e008e8290c96d91f321bf6c8f74b9d9dd1bcfe563fbdc"
+      },
       "source": {
         "authors": [
           "Stefano Spezia"
@@ -34,7 +58,7 @@
         "revision": "62b8fbeee8a52227f823135003359340cd6ac598",
         "sha256": "c887d649339697a327379a086debdde1619dbdbdf94fed6e0d4b5052049501c9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40a789090324928c964e008e8290c96d91f321bf6c8f74b9d9dd1bcfe563fbdc"
     }
   }
